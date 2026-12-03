@@ -1,0 +1,6 @@
+{
+  "name": "Roamly",
+  "description": "Wirick's Caverns: The Sunless Depths — Subterranean text RPG created by Ray Allen Wirick Jr. featuring choice buttons, CRT terminal, automap, and cloud saves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

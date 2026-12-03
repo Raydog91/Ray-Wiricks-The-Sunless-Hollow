@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated explorer profile record used as the parent ownership root for synced pins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the explorer.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the explorer HUD.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL from Google Sign-In.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "PinnedPlace": {
+      "title": "PinnedPlace",
+      "description": "A user-saved Street View location and exact camera viewpoint with personal notes and category.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the pin owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Custom title for the pinned spot.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal notes or observations about the spot.",
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "description": "Explorer category tag for filtering pins.",
+          "enum": [
+            "landmark",
+            "architecture",
+            "food",
+            "scenic",
+            "hidden_gem",
+            "wishlist"
+          ]
+        },
+        "locationName": {
+          "type": "string",
+          "description": "Street or place label captured at the viewpoint.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude coordinate of the Street View panorama."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude coordinate of the Street View panorama."
+        },
+        "panoId": {
+          "type": "string",
+          "description": "Street View panorama identifier for exact viewpoint restoration.",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "number",
+          "description": "Camera compass heading in degrees."
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Camera vertical pitch in degrees."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Street View zoom level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pin was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pin was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "notes",
+        "category",
+        "locationName",
+        "lat",
+        "lng",
+        "panoId",
+        "heading",
+        "pitch",
+        "zoom",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private explorer profile root document owned strictly by userId."
+    },
+    "/users/{userId}/pins/{pinId}": {
+      "schema": {
+        "$ref": "#/entities/PinnedPlace"
+      },
+      "description": "User-owned collection of pinned Street View discoveries and saved camera viewpoints."
+    }
+  }
+}

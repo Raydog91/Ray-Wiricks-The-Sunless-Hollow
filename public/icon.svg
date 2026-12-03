@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="128" fill="#09090b"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="#f59e0b" stroke-width="12" stroke-opacity="0.4"/>
+  <!-- Mountain & Cavern Arch -->
+  <path d="M120 400 L256 160 L392 400 Z" fill="#1c1917" stroke="#f59e0b" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Glowing Cavern Portal -->
+  <path d="M216 400 Q256 280 296 400 Z" fill="#f59e0b" opacity="0.9"/>
+  <!-- Glowing Star / Crystal -->
+  <polygon points="256,190 268,226 304,226 274,248 286,284 256,262 226,284 238,248 208,226 244,226" fill="#fef08a"/>
+  <!-- Compass Lines -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="16 12" opacity="0.3"/>
+</svg>
